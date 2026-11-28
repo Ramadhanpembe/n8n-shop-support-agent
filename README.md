@@ -69,4 +69,4 @@ n8n only runs error workflows for automatic runs (a live chat, a schedule, a web
 - [n8n-weekly-sales-report](https://github.com/Ramadhanpembe/n8n-weekly-sales-report): a weekly sales report to Slack with drop alerts, for the same shop
 - [invoice-intake](https://github.com/Ramadhanpembe/invoice-intake): reads invoice and receipt PDFs with Claude and turns them into validated JSON
 
-If you want something like this built for your business, get in touch through my [GitHub profile](https://github.com/Ramadhanpembe).
+If you want something like this built for your business, [book a 30-minute call](https://cal.com/ramadhanpembe) or see more at [viniralabs.com](https://viniralabs.com).
