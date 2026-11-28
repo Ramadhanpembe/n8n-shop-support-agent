@@ -8,6 +8,7 @@ Kilima Coffee is made up for this demo. The data is sample data.
 
 - Answers order questions from a chat widget (n8n hosted chat, or embed it on a site)
 - Only shows order details when the order number and the email both match. That check happens in the database lookup, not in the prompt, so the model can't be talked out of it
+- Has no way to look up a customer by email alone. The customer's first name and VIP flag come back with the matched order, so typing in someone's email reveals nothing
 - Knows the shop's shipping, return and cancellation rules, and works out return windows from today's date
 - Creates a handoff ticket for refunds, returns, cancellations, damaged items and upset customers, with a priority set from simple rules (VIP, order over $50, damaged item)
 - Remembers the last 12 messages of a conversation, so customers don't repeat themselves
@@ -21,7 +22,6 @@ Customer chat (Chat Trigger)
         │
    Support agent (AI Agent) ── Gemini 2.5 Flash
         │                   └─ Conversation memory (window of 12)
-        ├─ Find customer         data table: customers
         ├─ Find order            data table: orders (order_id AND email)
         ├─ Create handoff ticket data table: support_tickets
         │
@@ -31,7 +31,7 @@ Report failures by email (separate error workflow)
    When a workflow fails ─ Email the owner
 ```
 
-Everything runs inside n8n with its built-in data tables, so there's no outside database to set up. In a real shop the three tools would point at Shopify or WooCommerce for orders and at Gmail, Slack or a helpdesk for handoffs. The agent and prompt stay the same.
+Everything runs inside n8n with its built-in data tables, so there's no outside database to set up. In a real shop the two tools would point at Shopify or WooCommerce for orders and at Gmail, Slack or a helpdesk for handoffs. The agent and prompt stay the same.
 
 ## Files
 
@@ -39,18 +39,17 @@ Everything runs inside n8n with its built-in data tables, so there's no outside 
 |---|---|
 | `workflow/shop-support-agent.json` | The agent workflow |
 | `workflow/error-alert-by-email.json` | Error workflow that emails the owner when a run fails |
-| `workflow/seed-demo-data.json` | One-off workflow that fills the customers and orders tables |
+| `workflow/seed-demo-data.json` | One-off workflow that fills the orders table |
 | `data/*.csv` | The same sample data as CSV |
 | `docs/test-conversations.md` | Test chats with the expected result for each, plus two failure tests |
 
 ## Setup
 
-1. In n8n, go to Data tables and create three tables:
-   - `customers`: customer_id, name, email, country, vip (all text)
-   - `orders`: order_id, customer_email, items, status, carrier, tracking_number, order_date, delivered_date, est_delivery (text), total_usd (number)
+1. In n8n, go to Data tables and create two tables:
+   - `orders`: order_id, customer_email, customer_first_name, vip, items, status, carrier, tracking_number, order_date, delivered_date, est_delivery (text), total_usd (number)
    - `support_tickets`: session_id, customer_email, order_id, category, priority, summary (all text)
-2. Import `workflow/seed-demo-data.json`, pick the customers and orders tables in the two insert nodes, and run it once.
-3. Import `workflow/shop-support-agent.json`. Open each of the three tool nodes and pick its table.
+2. Import `workflow/seed-demo-data.json`, pick the orders table in the insert node, and run it once.
+3. Import `workflow/shop-support-agent.json`. Open each of the two tool nodes and pick its table.
 4. Open the Gemini node and add a Google Gemini API key (free tier is fine for testing). To use OpenAI or Claude instead, swap the model node. Nothing else changes.
 5. Add a Gmail credential and put the owner's address in both "Email the owner" nodes (one in the agent workflow, one in the error workflow).
 6. Import `workflow/error-alert-by-email.json` and save it. In the agent workflow's Settings, set it as the error workflow.
@@ -61,6 +60,7 @@ n8n only runs error workflows for automatic runs (a live chat, a schedule, a web
 ## Limits
 
 - Data tables are fine for a demo. A real shop should read orders from its store platform.
+- The first name and VIP flag are copied onto each order row to keep the demo to one lookup. With a real store, the order lookup would join them in from the customer record.
 - Handoff tickets go into a table. Next step would be a Slack or email alert on each new ticket.
 - It's a single agent with a long prompt. For a shop with many policies I'd move the policies into a document the agent searches.
 

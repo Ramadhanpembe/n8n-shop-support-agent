@@ -14,20 +14,7 @@
     },
     {
       "parameters": {
-        "jsCode": "return [\n  {\n    \"json\": {\n      \"customer_id\": \"C001\",\n      \"name\": \"Amina Hassan\",\n      \"email\": \"amina.hassan@example.com\",\n      \"country\": \"Tanzania\",\n      \"vip\": \"yes\"\n    }\n  },\n  {\n    \"json\": {\n      \"customer_id\": \"C002\",\n      \"name\": \"James Okoro\",\n      \"email\": \"james.okoro@example.com\",\n      \"country\": \"Kenya\",\n      \"vip\": \"no\"\n    }\n  },\n  {\n    \"json\": {\n      \"customer_id\": \"C003\",\n      \"name\": \"Laura Mendes\",\n      \"email\": \"laura.mendes@example.com\",\n      \"country\": \"Portugal\",\n      \"vip\": \"no\"\n    }\n  },\n  {\n    \"json\": {\n      \"customer_id\": \"C004\",\n      \"name\": \"David Kim\",\n      \"email\": \"david.kim@example.com\",\n      \"country\": \"USA\",\n      \"vip\": \"yes\"\n    }\n  },\n  {\n    \"json\": {\n      \"customer_id\": \"C005\",\n      \"name\": \"Fatma Said\",\n      \"email\": \"fatma.said@example.com\",\n      \"country\": \"Tanzania\",\n      \"vip\": \"no\"\n    }\n  }\n];"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        240,
-        -100
-      ],
-      "id": "927191e8-9d42-4d4f-a4aa-3fb4519c1d38",
-      "name": "Customer rows"
-    },
-    {
-      "parameters": {
-        "jsCode": "return [\n  {\n    \"json\": {\n      \"carrier\": \"DHL\",\n      \"tracking_number\": \"DHL4410938271\",\n      \"delivered_date\": \"2026-10-20\",\n      \"est_delivery\": \"\",\n      \"order_id\": \"KC-1038\",\n      \"customer_email\": \"david.kim@example.com\",\n      \"items\": \"2x Mbeya Dark Roast 250g\",\n      \"total_usd\": 18.0,\n      \"status\": \"delivered\",\n      \"order_date\": \"2026-10-12\"\n    }\n  },\n  {\n    \"json\": {\n      \"carrier\": \"DHL\",\n      \"tracking_number\": \"DHL4410952214\",\n      \"delivered_date\": \"2026-11-14\",\n      \"est_delivery\": \"\",\n      \"order_id\": \"KC-1041\",\n      \"customer_email\": \"amina.hassan@example.com\",\n      \"items\": \"2x Kilimanjaro Peaberry 500g\",\n      \"total_usd\": 36.0,\n      \"status\": \"delivered\",\n      \"order_date\": \"2026-11-10\"\n    }\n  },\n  {\n    \"json\": {\n      \"carrier\": \"DHL\",\n      \"tracking_number\": \"DHL4410960087\",\n      \"delivered_date\": \"\",\n      \"est_delivery\": \"2026-12-02\",\n      \"order_id\": \"KC-1042\",\n      \"customer_email\": \"james.okoro@example.com\",\n      \"items\": \"1x Arusha Espresso Blend 1kg\",\n      \"total_usd\": 28.5,\n      \"status\": \"shipped\",\n      \"order_date\": \"2026-11-24\"\n    }\n  },\n  {\n    \"json\": {\n      \"carrier\": \"DHL\",\n      \"tracking_number\": \"DHL4410955530\",\n      \"delivered_date\": \"2026-11-20\",\n      \"est_delivery\": \"\",\n      \"order_id\": \"KC-1043\",\n      \"customer_email\": \"laura.mendes@example.com\",\n      \"items\": \"1x Pour-over starter kit (dripper, filters, 250g Peaberry)\",\n      \"total_usd\": 64.0,\n      \"status\": \"delivered\",\n      \"order_date\": \"2026-11-08\"\n    }\n  },\n  {\n    \"json\": {\n      \"carrier\": \"\",\n      \"tracking_number\": \"\",\n      \"delivered_date\": \"\",\n      \"est_delivery\": \"\",\n      \"order_id\": \"KC-1044\",\n      \"customer_email\": \"david.kim@example.com\",\n      \"items\": \"3x Mbeya Dark Roast 250g\",\n      \"total_usd\": 27.0,\n      \"status\": \"processing\",\n      \"order_date\": \"2026-11-27\"\n    }\n  },\n  {\n    \"json\": {\n      \"carrier\": \"\",\n      \"tracking_number\": \"\",\n      \"delivered_date\": \"\",\n      \"est_delivery\": \"\",\n      \"order_id\": \"KC-1045\",\n      \"customer_email\": \"fatma.said@example.com\",\n      \"items\": \"1x Holiday gift box\",\n      \"total_usd\": 45.0,\n      \"status\": \"cancelled\",\n      \"order_date\": \"2026-11-18\"\n    }\n  },\n  {\n    \"json\": {\n      \"carrier\": \"DHL\",\n      \"tracking_number\": \"DHL4410962145\",\n      \"delivered_date\": \"\",\n      \"est_delivery\": \"2026-11-30\",\n      \"order_id\": \"KC-1046\",\n      \"customer_email\": \"amina.hassan@example.com\",\n      \"items\": \"1x Kilimanjaro Peaberry 1kg\",\n      \"total_usd\": 34.0,\n      \"status\": \"shipped\",\n      \"order_date\": \"2026-11-25\"\n    }\n  }\n];"
+        "jsCode": "return [\n  {\n    \"json\": {\n      \"carrier\": \"DHL\",\n      \"tracking_number\": \"DHL4410938271\",\n      \"delivered_date\": \"2026-10-20\",\n      \"est_delivery\": \"\",\n      \"order_id\": \"KC-1038\",\n      \"customer_email\": \"david.kim@example.com\",\n      \"items\": \"2x Mbeya Dark Roast 250g\",\n      \"total_usd\": 18.0,\n      \"status\": \"delivered\",\n      \"order_date\": \"2026-10-12\",\n      \"customer_first_name\": \"David\",\n      \"vip\": \"yes\"\n    }\n  },\n  {\n    \"json\": {\n      \"carrier\": \"DHL\",\n      \"tracking_number\": \"DHL4410952214\",\n      \"delivered_date\": \"2026-11-14\",\n      \"est_delivery\": \"\",\n      \"order_id\": \"KC-1041\",\n      \"customer_email\": \"amina.hassan@example.com\",\n      \"items\": \"2x Kilimanjaro Peaberry 500g\",\n      \"total_usd\": 36.0,\n      \"status\": \"delivered\",\n      \"order_date\": \"2026-11-10\",\n      \"customer_first_name\": \"Amina\",\n      \"vip\": \"yes\"\n    }\n  },\n  {\n    \"json\": {\n      \"carrier\": \"DHL\",\n      \"tracking_number\": \"DHL4410960087\",\n      \"delivered_date\": \"\",\n      \"est_delivery\": \"2026-12-02\",\n      \"order_id\": \"KC-1042\",\n      \"customer_email\": \"james.okoro@example.com\",\n      \"items\": \"1x Arusha Espresso Blend 1kg\",\n      \"total_usd\": 28.5,\n      \"status\": \"shipped\",\n      \"order_date\": \"2026-11-24\",\n      \"customer_first_name\": \"James\",\n      \"vip\": \"no\"\n    }\n  },\n  {\n    \"json\": {\n      \"carrier\": \"DHL\",\n      \"tracking_number\": \"DHL4410955530\",\n      \"delivered_date\": \"2026-11-20\",\n      \"est_delivery\": \"\",\n      \"order_id\": \"KC-1043\",\n      \"customer_email\": \"laura.mendes@example.com\",\n      \"items\": \"1x Pour-over starter kit (dripper, filters, 250g Peaberry)\",\n      \"total_usd\": 64.0,\n      \"status\": \"delivered\",\n      \"order_date\": \"2026-11-08\",\n      \"customer_first_name\": \"Laura\",\n      \"vip\": \"no\"\n    }\n  },\n  {\n    \"json\": {\n      \"carrier\": \"\",\n      \"tracking_number\": \"\",\n      \"delivered_date\": \"\",\n      \"est_delivery\": \"\",\n      \"order_id\": \"KC-1044\",\n      \"customer_email\": \"david.kim@example.com\",\n      \"items\": \"3x Mbeya Dark Roast 250g\",\n      \"total_usd\": 27.0,\n      \"status\": \"processing\",\n      \"order_date\": \"2026-11-27\",\n      \"customer_first_name\": \"David\",\n      \"vip\": \"yes\"\n    }\n  },\n  {\n    \"json\": {\n      \"carrier\": \"\",\n      \"tracking_number\": \"\",\n      \"delivered_date\": \"\",\n      \"est_delivery\": \"\",\n      \"order_id\": \"KC-1045\",\n      \"customer_email\": \"fatma.said@example.com\",\n      \"items\": \"1x Holiday gift box\",\n      \"total_usd\": 45.0,\n      \"status\": \"cancelled\",\n      \"order_date\": \"2026-11-18\",\n      \"customer_first_name\": \"Fatma\",\n      \"vip\": \"no\"\n    }\n  },\n  {\n    \"json\": {\n      \"carrier\": \"DHL\",\n      \"tracking_number\": \"DHL4410962145\",\n      \"delivered_date\": \"\",\n      \"est_delivery\": \"2026-11-30\",\n      \"order_id\": \"KC-1046\",\n      \"customer_email\": \"amina.hassan@example.com\",\n      \"items\": \"1x Kilimanjaro Peaberry 1kg\",\n      \"total_usd\": 34.0,\n      \"status\": \"shipped\",\n      \"order_date\": \"2026-11-25\",\n      \"customer_first_name\": \"Amina\",\n      \"vip\": \"yes\"\n    }\n  }\n];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -37,31 +24,6 @@
       ],
       "id": "964d356b-1434-467b-9c4b-a9b41002763b",
       "name": "Order rows"
-    },
-    {
-      "parameters": {
-        "operation": "insert",
-        "dataTableId": {
-          "__rl": true,
-          "value": "",
-          "mode": "list",
-          "cachedResultName": "customers"
-        },
-        "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
-          "matchingColumns": [],
-          "schema": []
-        }
-      },
-      "type": "n8n-nodes-base.dataTable",
-      "typeVersion": 1.1,
-      "position": [
-        480,
-        -100
-      ],
-      "id": "8d3c74e7-0647-4365-bcec-4132146b0abc",
-      "name": "Insert customers"
     },
     {
       "parameters": {
@@ -94,23 +56,7 @@
       "main": [
         [
           {
-            "node": "Customer rows",
-            "type": "main",
-            "index": 0
-          },
-          {
             "node": "Order rows",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Customer rows": {
-      "main": [
-        [
-          {
-            "node": "Insert customers",
             "type": "main",
             "index": 0
           }
