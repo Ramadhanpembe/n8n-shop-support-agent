@@ -1,0 +1,56 @@
+{
+  "name": "Kilima Coffee - report failures by email",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "20c3de70-6aa5-4bb6-bc70-bd9880f2be12",
+      "name": "When a workflow fails"
+    },
+    {
+      "parameters": {
+        "sendTo": "owner@kilimacoffee.example",
+        "subject": "=n8n workflow failed: {{ $json.workflow.name }}",
+        "emailType": "text",
+        "message": "=Workflow: {{ $json.workflow.name }}\nFailed node: {{ $json.execution.lastNodeExecuted || 'trigger' }}\nError: {{ $json.execution.error.message }}\nTime: {{ $now.toFormat('yyyy-MM-dd HH:mm') }}\n\n{{ $json.execution.url ? 'Open the execution: ' + $json.execution.url : 'The failure happened before the run started, check the workflow trigger.' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        0
+      ],
+      "id": "345b3ea6-91e8-44ca-9232-cbe6b2639362",
+      "name": "Email the owner",
+      "notes": "Set the owner's email address",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "When a workflow fails": {
+      "main": [
+        [
+          {
+            "node": "Email the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

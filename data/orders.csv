@@ -1,0 +1,8 @@
+carrier,tracking_number,delivered_date,est_delivery,order_id,customer_email,items,total_usd,status,order_date
+DHL,DHL4410938271,2026-10-20,,KC-1038,david.kim@example.com,2x Mbeya Dark Roast 250g,18.0,delivered,2026-10-12
+DHL,DHL4410952214,2026-11-14,,KC-1041,amina.hassan@example.com,2x Kilimanjaro Peaberry 500g,36.0,delivered,2026-11-10
+DHL,DHL4410960087,,2026-12-02,KC-1042,james.okoro@example.com,1x Arusha Espresso Blend 1kg,28.5,shipped,2026-11-24
+DHL,DHL4410955530,2026-11-20,,KC-1043,laura.mendes@example.com,"1x Pour-over starter kit (dripper, filters, 250g Peaberry)",64.0,delivered,2026-11-08
+,,,,KC-1044,david.kim@example.com,3x Mbeya Dark Roast 250g,27.0,processing,2026-11-27
+,,,,KC-1045,fatma.said@example.com,1x Holiday gift box,45.0,cancelled,2026-11-18
+DHL,DHL4410962145,,2026-11-30,KC-1046,amina.hassan@example.com,1x Kilimanjaro Peaberry 1kg,34.0,shipped,2026-11-25
