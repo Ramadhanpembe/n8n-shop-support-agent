@@ -40,19 +40,22 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-2.5-flash",
-        "options": {
-          "temperature": 0.2
-        }
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-opus-5-5",
+          "cachedResultName": "Claude Opus 5.5"
+        },
+        "options": {}
       },
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1.2,
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
       "position": [
         128,
         240
       ],
       "id": "d3089afa-feb4-43ef-9a93-895e65acdd3f",
-      "name": "Gemini 2.5 Flash"
+      "name": "Claude Opus 5.5"
     },
     {
       "parameters": {
@@ -196,7 +199,7 @@
     },
     {
       "parameters": {
-        "content": "## Kilima Coffee support agent\nChat → agent → two data-table tools.\n\n1. Create data tables: orders, support_tickets (run the seed workflow)\n2. Pick each table in the two tool nodes\n3. Add your Gemini key\n4. Add Gmail credentials and the owner's address in Email the owner\n5. Set Report failures by email as the error workflow in Settings\n\nOrder and customer details are only returned when order number AND email match.",
+        "content": "## Kilima Coffee support agent\nChat → agent → two data-table tools.\n\n1. Create data tables: orders, support_tickets (run the seed workflow)\n2. Pick each table in the two tool nodes\n3. Add your Anthropic API key\n4. Add Gmail credentials and the owner's address in Email the owner\n5. Set Report failures by email as the error workflow in Settings\n\nOrder and customer details are only returned when order number AND email match.",
         "height": 300,
         "width": 340,
         "color": 4
@@ -268,7 +271,7 @@
         ]
       ]
     },
-    "Gemini 2.5 Flash": {
+    "Claude Opus 5.5": {
       "ai_languageModel": [
         [
           {
