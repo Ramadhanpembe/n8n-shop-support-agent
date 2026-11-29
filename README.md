@@ -21,7 +21,7 @@ Kilima Coffee is made up for this demo. The data is sample data.
 flowchart TD
     chat["Customer chat<br/><i>Chat Trigger</i>"] --> agent["Support agent<br/><i>AI Agent</i>"]
 
-    model["Claude Opus 5.5"] -.- agent
+    model["Claude Haiku 5.5"] -.- agent
     memory["Conversation memory<br/>last 12 messages"] -.- agent
 
     subgraph tools ["Tools"]
@@ -58,7 +58,7 @@ Everything runs inside n8n with its built-in data tables, so there's no outside 
    - `support_tickets`: session_id, customer_email, order_id, category, priority, summary (all text)
 2. Import `workflow/seed-demo-data.json`, pick the orders table in the insert node, and run it once.
 3. Import `workflow/shop-support-agent.json`. Open each of the two tool nodes and pick its table.
-4. Open the Claude Opus 5.5 node and add an Anthropic API key. You can pick a cheaper Claude model (for example Haiku) in the same node, or swap in an OpenAI or Gemini model node. Nothing else changes.
+4. Open the Claude Haiku 5.5 node and add an Anthropic API key. Haiku is fast and cheap, which suits a support bot. You can pick a bigger Claude model in the same node, or swap in an OpenAI or Gemini model node. Nothing else changes.
 5. Add a Gmail credential and put the owner's address in both "Email the owner" nodes (one in the agent workflow, one in the error workflow).
 6. Import `workflow/error-alert-by-email.json` and save it. In the agent workflow's Settings, set it as the error workflow.
 7. Activate the agent workflow, open the public chat URL from the chat node and run through `docs/test-conversations.md`.

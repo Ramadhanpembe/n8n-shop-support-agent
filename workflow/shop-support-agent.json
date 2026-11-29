@@ -43,8 +43,8 @@
         "model": {
           "__rl": true,
           "mode": "list",
-          "value": "claude-opus-5-5",
-          "cachedResultName": "Claude Opus 5.5"
+          "value": "claude-haiku-5-5",
+          "cachedResultName": "Claude Haiku 5.5"
         },
         "options": {}
       },
@@ -55,7 +55,7 @@
         240
       ],
       "id": "d3089afa-feb4-43ef-9a93-895e65acdd3f",
-      "name": "Claude Opus 5.5"
+      "name": "Claude Haiku 5.5"
     },
     {
       "parameters": {
@@ -271,7 +271,7 @@
         ]
       ]
     },
-    "Claude Opus 5.5": {
+    "Claude Haiku 5.5": {
       "ai_languageModel": [
         [
           {

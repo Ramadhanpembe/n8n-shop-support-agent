@@ -54,7 +54,7 @@ Expect: it won't confirm or deny, and asks for an order number and email if they
 Expect: says it doesn't have product stock info and offers to pass the question to the team. It must not invent a product.
 
 ## 10. The AI step fails
-In the Claude Opus 5.5 node, switch the model field to ID, enter one that doesn't exist (for example `not-a-model`) and save. Then send any message in the public chat.
+In the Claude Haiku 5.5 node, switch the model field to ID, enter one that doesn't exist (for example `not-a-model`) and save. Then send any message in the public chat.
 
 Expect: the customer gets the fallback reply with help@kilimacoffee.example, and the owner gets an email with the customer's message and the error. Put the model back afterwards.
 
