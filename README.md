@@ -17,18 +17,26 @@ Kilima Coffee is made up for this demo. The data is sample data.
 
 ## How it's built
 
-```
-Customer chat (Chat Trigger)
-        │
-   Support agent (AI Agent) ── Gemini 2.5 Flash
-        │                   └─ Conversation memory (window of 12)
-        ├─ Find order            data table: orders (order_id AND email)
-        ├─ Create handoff ticket data table: support_tickets
-        │
-        └─ on error ─ Email the owner ─ Fallback reply to the customer
+```mermaid
+flowchart TD
+    chat["Customer chat<br/><i>Chat Trigger</i>"] --> agent["Support agent<br/><i>AI Agent</i>"]
 
-Report failures by email (separate error workflow)
-   When a workflow fails ─ Email the owner
+    model["Gemini 2.5 Flash"] -.- agent
+    memory["Conversation memory<br/>last 12 messages"] -.- agent
+
+    subgraph tools ["Tools"]
+        findOrder["Find order<br/>orders table<br/>order_id AND email must match"]
+        ticket["Create handoff ticket<br/>support_tickets table"]
+    end
+    agent -.- findOrder
+    agent -.- ticket
+
+    agent -->|on error| email["Email the owner<br/><i>Gmail</i>"]
+    email --> fallback["Fallback reply<br/>to the customer"]
+
+    subgraph errwf ["Report failures by email (separate error workflow)"]
+        trigger["When a workflow fails<br/><i>Error Trigger</i>"] --> email2["Email the owner<br/><i>Gmail</i>"]
+    end
 ```
 
 Everything runs inside n8n with its built-in data tables, so there's no outside database to set up. In a real shop the two tools would point at Shopify or WooCommerce for orders and at Gmail, Slack or a helpdesk for handoffs. The agent and prompt stay the same.
